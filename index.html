@@ -4,36 +4,111 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checklist Laporan OB - Warehouse Astro</title>
+
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; }
-        .container { max-width: 500px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin: auto; }
-        h2 { text-align: center; color: #333; }
-        .form-group { margin-bottom: 15px; }
-        label { font-weight: bold; display: block; margin-bottom: 5px; }
-        input[type="text"], select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        .checkbox-group { background: #f9f9f9; padding: 10px; border-radius: 4px; border: 1px solid #eee; }
-        .checkbox-item { margin-bottom: 10px; display: flex; align-items: center; }
-        .checkbox-item input { transform: scale(1.3); margin-right: 10px; }
-        button { width: 100%; background-color: #28a745; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; }
-        button:hover { background-color: #218838; }
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f9;
+            margin:0;
+            padding:20px;
+        }
+
+        .container{
+            max-width:500px;
+            margin:auto;
+            background:#fff;
+            padding:20px;
+            border-radius:8px;
+            box-shadow:0 2px 4px rgba(0,0,0,.1);
+        }
+
+        h2{
+            text-align:center;
+            color:#333;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        input[type="text"],
+        input[type="file"],
+        select{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:4px;
+            box-sizing:border-box;
+        }
+
+        .checkbox-group{
+            background:#f9f9f9;
+            border:1px solid #eee;
+            border-radius:4px;
+            padding:10px;
+        }
+
+        .checkbox-item{
+            display:flex;
+            align-items:center;
+            margin-bottom:10px;
+        }
+
+        .checkbox-item input{
+            margin-right:10px;
+            transform:scale(1.2);
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#28a745;
+            color:#fff;
+            border:none;
+            border-radius:4px;
+            font-size:16px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        button:hover{
+            background:#218838;
+        }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <h2>📋 Checklist Harian OB<br><small style="font-size: 14px; color: #666;">Warehouse Astro</small></h2>
+
+    <h2>
+        📋 Checklist Harian OB
+        <br>
+        <small style="font-size:14px;color:#666;">
+            Warehouse Astro
+        </small>
+    </h2>
+
     <hr>
-    
+
     <form id="checklistForm">
-        <!-- Input Nama -->
+
+        <!-- Nama -->
         <div class="form-group">
-            <label for="namaOB">Nama Office Boy:</label>
+            <label for="namaOB">Nama Office Boy</label>
             <input type="text" id="namaOB" placeholder="Masukkan nama kamu" required>
         </div>
 
-        <!-- Pilihan Area -->
+        <!-- Area -->
         <div class="form-group">
-            <label for="area">Area Kerja:</label>
+            <label for="area">Area Kerja</label>
+
             <select id="area" required>
                 <option value="">-- Pilih Area --</option>
                 <option value="Office">Office</option>
@@ -45,90 +120,132 @@
             </select>
         </div>
 
-        <!-- Daftar Tugas -->
+        <!-- Foto Before -->
         <div class="form-group">
-            <label>Daftar Tugas Kebersihan:</label>
+            <label for="beforePhoto">Foto Before</label>
+            <input
+                type="file"
+                id="beforePhoto"
+                accept="image/*"
+                capture="environment"
+                required>
+        </div>
+
+        <!-- Checklist -->
+        <div class="form-group">
+
+            <label>Daftar Tugas Kebersihan</label>
+
             <div class="checkbox-group">
+
                 <div class="checkbox-item">
                     <input type="checkbox" id="tugas1" value="Menyapu & Mengepel Lantai">
                     <label for="tugas1">Menyapu & Mengepel Lantai</label>
                 </div>
+
                 <div class="checkbox-item">
                     <input type="checkbox" id="tugas2" value="Membersihkan Debu / Lap Meja">
                     <label for="tugas2">Membersihkan Debu / Lap Meja</label>
                 </div>
+
                 <div class="checkbox-item">
                     <input type="checkbox" id="tugas3" value="Mengosongkan & Membuang Sampah">
                     <label for="tugas3">Mengosongkan & Membuang Sampah</label>
                 </div>
+
                 <div class="checkbox-item">
                     <input type="checkbox" id="tugas4" value="Merapikan Area & Fasilitas">
                     <label for="tugas4">Merapikan Area & Fasilitas</label>
                 </div>
+
             </div>
+
         </div>
 
-        <!-- Keterangan Tambahan -->
+        <!-- Foto After -->
         <div class="form-group">
-            <label for="catatan">Catatan / Keterangan (Opsional):</label>
-            <input type="text" id="catatan" placeholder="Contoh: Sabun cair habis, AC bocor, dll.">
+            <label for="afterPhoto">Foto After</label>
+            <input
+                type="file"
+                id="afterPhoto"
+                accept="image/*"
+                capture="environment"
+                required>
         </div>
 
-        <button type="button" onclick="kirimLaporan()">Kirim Laporan via WhatsApp</button>
+        <!-- Catatan -->
+        <div class="form-group">
+            <label for="catatan">Catatan / Keterangan</label>
+            <input
+                type="text"
+                id="catatan"
+                placeholder="Contoh: Sabun cair habis, AC bocor, dll.">
+        </div>
+
+        <button type="button" onclick="kirimLaporan()">
+            Kirim Laporan via WhatsApp
+        </button>
+
     </form>
+
 </div>
 
 <script>
-function kirimLaporan() {
-    const nama = document.getElementById('namaOB').value;
-    const area = document.getElementById('area').value;
-    const catatan = document.getElementById('catatan').value || "-";
-    
-    if(!nama || !area) {
-        alert("Mohon isi Nama dan Pilih Area terlebih dahulu!");
+
+function kirimLaporan(){
+
+    const nama = document.getElementById("namaOB").value;
+    const area = document.getElementById("area").value;
+    const catatan = document.getElementById("catatan").value || "-";
+
+    if(nama==="" || area===""){
+        alert("Mohon isi Nama dan Area.");
         return;
     }
 
-    // Mengambil daftar tugas yang dicentang
-    let tugasDilewati = [];
     let tugasSelesai = [];
-    
-    for(let i=1; i<=4; i++) {
-        let checkbox = document.getElementById('tugas' + i);
-        if(checkbox.checked) {
-            tugasSelesai.push("✅ " + checkbox.value);
-        } else {
-            tugasDilewati.push("❌ " + checkbox.value);
+    let tugasBelum = [];
+
+    for(let i=1;i<=4;i++){
+
+        const cb = document.getElementById("tugas"+i);
+
+        if(cb.checked){
+            tugasSelesai.push("✅ " + cb.value);
+        }else{
+            tugasBelum.push("❌ " + cb.value);
         }
     }
 
-    // Format teks untuk WhatsApp
-    let teksWA = `*LAPORAN CHECKLIST OB - WAREHOUSE ASTRO*%0A`;
-    teksWA += `Nama: ${nama}%0A`;
-    teksWA += `Area: ${area}%0A%0A`;
-    teksWA += `*TUGAS SELESAI:*%0A${tugasSelesai.length > 0 ? tugasSelesai.join('%0A') : '-'}%0A%0A`;
-    if(tugasDilewati.length > 0) {
-        teksWA += `*BELUM SELESAI:*%0A${tugasDilewati.join('%0A')}%0A%0A`;
-    }
-    teksWA += `*Catatan:* ${catatan}`;
+    let pesan = "*LAPORAN CHECKLIST OB - WAREHOUSE ASTRO*%0A%0A";
 
-    // Nomor WhatsApp tujuan (Ganti dengan nomor Supervisor/HRD, gunakan kode negara 62)
-    const nomorWA = "6281234567890"; 
-    
-    // Buka WhatsApp
-    window.open(`https://api.whatsapp.com/intl/id/send?phone=${nomorWA}&text=${teksWA}`, '_blank');
+    pesan += "Nama : " + nama + "%0A";
+    pesan += "Area : " + area + "%0A%0A";
+
+    pesan += "*TUGAS SELESAI*%0A";
+    pesan += (tugasSelesai.length ? tugasSelesai.join("%0A") : "-");
+
+    pesan += "%0A%0A";
+
+    if(tugasBelum.length){
+        pesan += "*BELUM SELESAI*%0A";
+        pesan += tugasBelum.join("%0A");
+        pesan += "%0A%0A";
+    }
+
+    pesan += "*Catatan*%0A";
+    pesan += catatan;
+
+    const nomorWA = "62895374159200";
+
+    window.open(
+        `https://wa.me/${nomorWA}?text=${pesan}`,
+        "_blank"
+    );
+
 }
+
 </script>
 
 </body>
 </html>
-<div class="form-group">
-    <label for="beforePhoto">Foto Before:</label>
-    <input type="file" id="beforePhoto" accept="image/*" capture="environment" required>
-</div>
-
-<!-- Foto After -->
-<div class="form-group">
-    <label for="afterPhoto">Foto After:</label>
-    <input type="file" id="afterPhoto" accept="image/*" capture="environment" required>
-</div>
